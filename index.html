@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI://SHUTDOWN: an arcade robot shooter</title>
+<meta name="description" content="A rogue AI has hijacked the robots. Fight from downtown, through a small town, out to the farms, and hack the rogue data centers to shut them down. Coming soon for Mac and Windows.">
+<meta property="og:title" content="AI://SHUTDOWN">
+<meta property="og:description" content="A rogue AI has hijacked the robots. Shut it down, one sector at a time.">
+<meta property="og:image" content="https://aishutdown-game.com/img/main-street.jpg">
+<style>
+  :root { --bg:#0b0f14; --panel:#121922; --text:#e6edf3; --dim:#8b98a5; --accent:#ff4d3d; --cyan:#3ad6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .hero { min-height:78vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+          text-align:center; padding:48px 20px;
+          background:linear-gradient(rgba(11,15,20,.55), rgba(11,15,20,.95)), url(img/main-street.jpg) center/cover; }
+  h1 { font:800 clamp(44px,9vw,96px)/1 "SF Mono", Menlo, Consolas, monospace; letter-spacing:-2px; margin:0;
+       text-shadow:0 0 24px rgba(255,77,61,.45); }
+  h1 .slash { color:var(--accent); }
+  .tag { font-size:clamp(18px,2.6vw,24px); max-width:640px; margin:18px auto 28px; }
+  .badge { display:inline-block; border:1px solid var(--cyan); color:var(--cyan); padding:8px 18px;
+           border-radius:999px; font:600 15px "SF Mono", Menlo, monospace; letter-spacing:1px; }
+  main { max-width:1040px; margin:0 auto; padding:56px 20px; }
+  h2 { font:700 26px "SF Mono", Menlo, monospace; margin:0 0 14px; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin:28px 0 56px; }
+  .shots img { width:100%; display:block; border-radius:8px; border:1px solid #1f2a36; }
+  ul { padding-left:20px; } li { margin:6px 0; } b { color:#fff; }
+  .note { background:var(--panel); border-left:3px solid var(--accent); padding:16px 20px; border-radius:6px; color:var(--dim); }
+  footer { text-align:center; color:var(--dim); font-size:14px; padding:32px 20px 48px; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <h1>AI<span class="slash">://</span>SHUTDOWN</h1>
+    <p class="tag">A rogue AI has hijacked the robots. Fight your way from downtown, through a small town, out to the farms, and hack the rogue data centers to shut it down.</p>
+    <span class="badge">COMING SOON · MAC &amp; WINDOWS</span>
+  </header>
+
+  <main>
+    <h2>Shut it down, one sector at a time</h2>
+    <p>The robots everyone ordered to make life easier just stopped taking orders. Robot dogs, drones and heavy warehouse haulers now hunt in packs. You're one of the survivors fighting back.</p>
+    <ul>
+      <li><b>Arcade action with a bit of grit.</b> Fast overhead shooting. Robots come apart into pieces, with no gore.</li>
+      <li><b>The right tool for the job.</b> A rifle, rockets, and EMP grenades that freeze the armored machines.</li>
+      <li><b>Boss fights at every data center.</b> Shoot out the power cores, dodge the turrets, then face the guardian.</li>
+      <li><b>Day, sunset and night.</b> The game follows your own clock, so playing after dark means streetlights and lit windows.</li>
+      <li><b>Play your way.</b> Mouse and keyboard or a game controller.</li>
+    </ul>
+
+    <div class="shots">
+      <img src="img/main-street.jpg" alt="Main Street in the small town, with a general store, a gas station and a church steeple">
+      <img src="img/saloon-night.jpg" alt="The old saloon at night with its windows lit">
+      <img src="img/robot-night.jpg" alt="A robot dog prowling a downtown crossing at night">
+    </div>
+
+    <p class="note">AI://SHUTDOWN is an independent game in development. Screenshots show work in progress.</p>
+  </main>
+
+  <footer>© 2026 AI://SHUTDOWN. All rights reserved.</footer>
+</body>
+</html>
