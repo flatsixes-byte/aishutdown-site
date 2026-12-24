@@ -3,11 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI://SHUTDOWN: an arcade robot shooter</title>
-<meta name="description" content="A rogue AI has hijacked the robots. Fight from downtown, through a small town, out to the farms, and hack the rogue data centers to shut them down. Coming soon for Mac and Windows.">
-<meta property="og:title" content="AI://SHUTDOWN">
-<meta property="og:description" content="A rogue AI has hijacked the robots. Shut it down, one sector at a time.">
-<meta property="og:image" content="https://aishutdown-game.com/img/main-street.jpg">
+<title>AI://SHUTDOWN: an indie robot shooter for Mac and Windows, by Larry Ratcliff</title>
+<meta name="description" content="AI://SHUTDOWN is an indie arcade shooter for Mac and Windows. A rogue AI has hijacked the robots: fight through five sectors, from downtown to the mountains, and hack its data centers to shut it down. A game by Larry Ratcliff, now in private beta.">
+<meta name="author" content="Larry Ratcliff">
+<link rel="canonical" href="https://aishutdown-game.com/">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aishutdown-game.com/">
+<meta property="og:site_name" content="AI://SHUTDOWN">
+<meta property="og:title" content="AI://SHUTDOWN: shut the rogue AI down, one sector at a time">
+<meta property="og:description" content="An indie robot shooter for Mac and Windows by Larry Ratcliff. Now in private beta.">
+<meta property="og:image" content="https://aishutdown-game.com/img/downtown-arcade.jpg">
+<meta property="og:image:alt" content="A humanoid robot and a robot dog outside the High Score arcade downtown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI://SHUTDOWN">
+<meta name="twitter:description" content="An indie robot shooter for Mac and Windows by Larry Ratcliff. Now in private beta.">
+<meta name="twitter:image" content="https://aishutdown-game.com/img/downtown-arcade.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b0f14'/><text x='32' y='44' font-family='monospace' font-size='34' font-weight='bold' fill='%23ff4d3d' text-anchor='middle'>://</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "AI://SHUTDOWN",
+  "alternateName": "AI Shutdown",
+  "url": "https://aishutdown-game.com/",
+  "description": "An indie arcade shooter: a rogue AI has hijacked the robots. Fight through five sectors and hack its data centers to shut it down.",
+  "author": { "@type": "Person", "name": "Larry Ratcliff" },
+  "creator": { "@type": "Person", "name": "Larry Ratcliff" },
+  "genre": ["Shooter", "Action", "Arcade", "Indie"],
+  "gamePlatform": ["macOS", "Windows"],
+  "operatingSystem": "macOS, Windows",
+  "applicationCategory": "Game",
+  "playMode": "SinglePlayer",
+  "image": [
+    "https://aishutdown-game.com/img/downtown-arcade.jpg",
+    "https://aishutdown-game.com/img/maple-creek-dig.jpg",
+    "https://aishutdown-game.com/img/farmland-train.jpg",
+    "https://aishutdown-game.com/img/pine-ridge-cabin.jpg",
+    "https://aishutdown-game.com/img/warehouses-galleria-night.jpg"
+  ]
+}
+</script>
 <style>
   :root { --bg:#0b0f14; --panel:#121922; --text:#e6edf3; --dim:#8b98a5; --accent:#ff4d3d; --cyan:#3ad6ff; }
   * { box-sizing:border-box; }
@@ -15,17 +51,20 @@
          font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   .hero { min-height:78vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
           text-align:center; padding:48px 20px;
-          background:linear-gradient(rgba(11,15,20,.55), rgba(11,15,20,.95)), url(img/main-street.jpg) center/cover; }
+          background:linear-gradient(rgba(11,15,20,.55), rgba(11,15,20,.95)), url(img/downtown-arcade.jpg) center/cover; }
   h1 { font:800 clamp(44px,9vw,96px)/1 "SF Mono", Menlo, Consolas, monospace; letter-spacing:-2px; margin:0;
        text-shadow:0 0 24px rgba(255,77,61,.45); }
   h1 .slash { color:var(--accent); }
+  .byline { margin:14px 0 0; color:var(--cyan); font:600 16px "SF Mono", Menlo, monospace; letter-spacing:2px; text-transform:uppercase; }
   .tag { font-size:clamp(18px,2.6vw,24px); max-width:640px; margin:18px auto 28px; }
   .badge { display:inline-block; border:1px solid var(--cyan); color:var(--cyan); padding:8px 18px;
            border-radius:999px; font:600 15px "SF Mono", Menlo, monospace; letter-spacing:1px; }
   main { max-width:1040px; margin:0 auto; padding:56px 20px; }
   h2 { font:700 26px "SF Mono", Menlo, monospace; margin:0 0 14px; }
   .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin:28px 0 56px; }
-  .shots img { width:100%; display:block; border-radius:8px; border:1px solid #1f2a36; }
+  .shots figure { margin:0; }
+  .shots img { width:100%; height:auto; display:block; border-radius:8px; border:1px solid #1f2a36; }
+  .shots figcaption { color:var(--dim); font:600 13px "SF Mono", Menlo, monospace; letter-spacing:1px; text-transform:uppercase; margin-top:8px; }
   ul { padding-left:20px; } li { margin:6px 0; } b { color:#fff; }
   .note { background:var(--panel); border-left:3px solid var(--accent); padding:16px 20px; border-radius:6px; color:var(--dim); }
   footer { text-align:center; color:var(--dim); font-size:14px; padding:32px 20px 48px; }
@@ -34,30 +73,42 @@
 <body>
   <header class="hero">
     <h1>AI<span class="slash">://</span>SHUTDOWN</h1>
-    <p class="tag">A rogue AI has hijacked the robots. Fight your way from downtown, through a small town, out to the farms, and hack the rogue data centers to shut it down.</p>
-    <span class="badge">COMING SOON · MAC &amp; WINDOWS</span>
+    <p class="byline">A game by Larry Ratcliff</p>
+    <p class="tag">A rogue AI has hijacked the robots. Fight your way from downtown, through a small town, out to the farms, up into the mountains and through the warehouse district, and hack its data centers to shut it down.</p>
+    <span class="badge">IN PRIVATE BETA · MAC &amp; WINDOWS</span>
   </header>
 
   <main>
-    <h2>Shut it down, one sector at a time</h2>
+    <h2>An indie robot shooter: shut it down, one sector at a time</h2>
     <p>The robots everyone ordered to make life easier just stopped taking orders. Robot dogs, drones and heavy warehouse haulers now hunt in packs. You're one of the survivors fighting back.</p>
     <ul>
       <li><b>Arcade action with a bit of grit.</b> Fast overhead shooting. Robots come apart into pieces, with no gore.</li>
       <li><b>The right tool for the job.</b> A rifle, rockets, and EMP grenades that freeze the armored machines.</li>
       <li><b>Boss fights at every data center.</b> Shoot out the power cores, dodge the turrets, then face the guardian.</li>
       <li><b>Day, sunset and night.</b> The game follows your own clock, so playing after dark means streetlights and lit windows.</li>
+      <li><b>Five sectors to take back.</b> City streets, a small town, farmland, a mountain mine and the warehouse district, each with buildings to explore, side quests and supplies.</li>
       <li><b>Play your way.</b> Mouse and keyboard or a game controller.</li>
     </ul>
 
     <div class="shots">
-      <img src="img/main-street.jpg" alt="Main Street in the small town, with a general store, a gas station and a church steeple">
-      <img src="img/saloon-night.jpg" alt="The old saloon at night with its windows lit">
-      <img src="img/robot-night.jpg" alt="A robot dog prowling a downtown crossing at night">
+      <figure><img loading="lazy" width="1600" height="900" src="img/downtown-arcade.jpg" alt="A humanoid robot and a robot dog outside the High Score arcade downtown"><figcaption>Sector 1 · Downtown</figcaption></figure>
+      <figure><img loading="lazy" width="1600" height="900" src="img/maple-creek-dig.jpg" alt="A humanoid robot by the water main dig in the small town, an excavator behind the fence"><figcaption>Sector 2 · Maple Creek</figcaption></figure>
+      <figure><img loading="lazy" width="1600" height="900" src="img/farmland-train.jpg" alt="A humanoid robot and a robot dog on the train platform beside a steam engine"><figcaption>Sector 3 · Farmland</figcaption></figure>
+      <figure><img loading="lazy" width="1600" height="900" src="img/pine-ridge-cabin.jpg" alt="A humanoid robot and a robot dog outside a log cabin by a mountain river"><figcaption>Sector 4 · Pine Ridge</figcaption></figure>
+      <figure><img loading="lazy" width="1600" height="900" src="img/warehouses-galleria-night.jpg" alt="A humanoid robot and a robot dog in the lit doorway of the Riverside Galleria at night"><figcaption>Sector 5 · Warehouse district</figcaption></figure>
+      <figure><img loading="lazy" width="1600" height="900" src="img/downtown-diner-night.jpg" alt="The Sunny Diner on a downtown corner at night, a humanoid robot on patrol"><figcaption>Downtown at night</figcaption></figure>
+      <figure><img loading="lazy" width="1600" height="900" src="img/maple-creek-cafe.jpg" alt="A humanoid robot and a robot dog outside the Corner Cafe"><figcaption>Maple Creek</figcaption></figure>
+      <figure><img loading="lazy" width="1600" height="900" src="img/farmland-greenhouse-night.jpg" alt="The greenhouse glowing at night with a humanoid robot and a robot dog outside"><figcaption>Farmland at night</figcaption></figure>
+      <figure><img loading="lazy" width="1600" height="900" src="img/pine-ridge-mine.jpg" alt="A humanoid robot and a drone at the Pine Ridge mine entrance, an ore cart on the rails"><figcaption>Pine Ridge mine</figcaption></figure>
+      <figure><img loading="lazy" width="1600" height="900" src="img/warehouses-depot.jpg" alt="A humanoid robot and a drone outside the Route 9 bus depot"><figcaption>Warehouse district</figcaption></figure>
     </div>
 
-    <p class="note">AI://SHUTDOWN is an independent game in development. Screenshots show work in progress.</p>
+    <h2>About</h2>
+    <p>AI://SHUTDOWN is an independent game designed and made by Larry Ratcliff. The animal sounds on the farm are his own recordings. It's in a private beta with a small group of testers now, ahead of a public release for Mac and Windows.</p>
+
+    <p class="note">Screenshots show work in progress.</p>
   </main>
 
-  <footer>© 2026 AI://SHUTDOWN. All rights reserved.</footer>
+  <footer>AI://SHUTDOWN © 2026 Larry Ratcliff. All rights reserved.</footer>
 </body>
 </html>
